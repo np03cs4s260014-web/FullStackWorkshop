@@ -122,6 +122,10 @@ nav a {
 video, audio {
     width: 80%;
 }
+video {
+    height: 300px;
+    object-fit: cover;
+}
 
 aside img {
     width: 100%;

@@ -1,3 +1,51 @@
+<?php
+
+require_once 'functions.php';
+
+$featuredCourses = [
+    [
+        "title" => "Web Development",
+        "description" => "Learn the basics of building websites using HTML and CSS.",
+        "image" => "https://tse2.mm.bing.net/th/id/OIP.iCox_XdylgscEr8jWWTkegHaEU?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+        "alt" => "Web development course",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "6 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Programming",
+        "description" => "Develop programming skills and understand coding fundamentals.",
+        "image" => "https://wallpaperaccess.com/full/314785.jpg",
+        "alt" => "Programming course",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "5 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Computer Technology",
+        "description" => "Explore technology and learn about computer systems.",
+        "image" => "https://static.vecteezy.com/system/resources/thumbnails/022/651/083/small_2x/digital-data-and-network-connection-on-laptop-screen-generative-ai-photo.jpg",
+        "alt" => "Computer technology",
+        "category" => [
+            "Level" => "Advanced",
+            "Length" => "8 weeks"
+        ]
+    ]
+
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+
+$courseSummaries = getCourseSummaries($featuredCourses);
+
+$totalWeeks = getTotalWeeks($featuredCourses);
+
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -14,12 +62,14 @@
 
         <nav>
             <ul id="nav-list">
-                <li><a href="#home">HOME</a></li>
-                <li><a href="#courses">COURSES</a></li>
-                <li><a href="#work">WORK</a></li>
-                <li><a href="#resources">RESOURCES</a></li>
-                <li><a href="#media">MEDIA</a></li>
-                <li><a href="#about">ABOUT</a></li>
+                <?php $navItems = ["HOME", "COURSES", "WORK", "RESOURCES", "MEDIA", "ABOUT"];
+
+                foreach($navItems as $navItem):
+                ?>
+
+                <li><a href="#<?= strtolower($navItem)?>"><?=$navItem?></a></li>
+                
+                <?php endforeach ;?>
             </ul>
         </nav>
     </header>
@@ -50,6 +100,7 @@
 
             </section>
 
+
             <!-- FEATURED COURSES -->
             <section id="courses">
 
@@ -57,48 +108,63 @@
 
                 <div class="course-cards">
 
-                    <article class="course-card">
-                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-                             alt="Web development course">
+                    <?php foreach ($featuredCourses as $course): ?>
 
-                        <h3>Web Development</h3>
+                        <article class="course-card">
 
-                        <p>
-                            Learn the basics of building websites using HTML and CSS.
-                        </p>
+                            <img src="<?= $course['image'] ?>"
+                                alt="<?= $course['alt'] ?>">
 
-                        <a href="#work">Explore Course</a>
-                    </article>
+                            <h3><?= $course['title'] ?></h3>
 
-                    <article class="course-card">
-                        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4"
-                             alt="Programming course">
+                            <p><?= $course['description'] ?></p>
 
-                        <h3>Programming</h3>
+                            <a href="#work">Explore Course</a>
 
-                        <p>
-                            Develop programming skills and understand coding fundamentals.
-                        </p>
+                        </article>
 
-                        <a href="#work">Explore Course</a>
-                    </article>
-
-                    <article class="course-card">
-                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb"
-                             alt="Computer technology">
-
-                        <h3>Computer Technology</h3>
-
-                        <p>
-                            Explore technology and learn more about computer systems.
-                        </p>
-
-                        <a href="#work">Explore Course</a>
-                    </article>
+                    <?php endforeach; ?>
 
                 </div>
 
             </section>
+
+            <!-- BEGINNER COURSES -->
+            <section>
+                <h2>BEGINNER COURSES</h2>
+
+                <div class="course-cards">
+
+                    <?php foreach ($beginnerCourses as $course): ?>
+
+                        <article class="course-card">
+                            <img src="<?= $course['image'] ?>" alt="<?= $course['alt'] ?>">
+
+                            <h3><?= $course['title'] ?></h3>
+
+                            <p><?= $course['description'] ?></p>
+
+                            <p>Duration: <?= formatDuration((int) $course['category']['Length']) ?></p>
+                        </article>
+
+                    <?php endforeach; ?>
+
+                </div>
+            </section>
+
+            <!-- COURSE AT A GLANCE -->
+            <section>
+                <h2>COURSE AT A GLANCE</h2>
+
+                <ul>
+                    <?php foreach ($courseSummaries as $summary): ?>
+                        <li><?= $summary ?></li>
+                    <?php endforeach; ?>
+                </ul>
+
+                <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
+            </section>
+
 
             <!-- SELECTED WORK -->
             <section id="work">
